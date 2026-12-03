@@ -12,6 +12,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta), var(--font-outfit), system-ui, sans-serif;
   --font-heading: var(--font-outfit), var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-urdu: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,4 +36,11 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-outfit), var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+/* Urdu typography: override heading font & reset negative letter-spacing so Nastaliq ligatures join cleanly */
+.font-urdu,
+.font-urdu :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  letter-spacing: 0;
 }

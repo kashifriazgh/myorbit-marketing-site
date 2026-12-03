@@ -1,134 +1,372 @@
-'use client';
+import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Wallet,
+  ShieldCheck,
+  PiggyBank,
+  HandCoins,
+  Sparkles,
+  CheckCircle2,
+  Orbit,
+  type LucideIcon,
+} from "lucide-react";
 
-import React, { useState } from 'react';
-import { Calendar, CheckSquare, Target, DollarSign, Sparkles } from 'lucide-react';
+/**
+ * DailyProductivityDashboard (Urdu RTL Hero + Finance Preview)
+ * -----------------------------------------------------------------------------
+ * Reference implementation for building Urdu RTL sections in this Next.js app:
+ * 1. Typography : Apply `dir="rtl" lang="ur" className="font-urdu ..."` on the
+ *    root section so Noto Nastaliq Urdu is used with `letter-spacing: 0`.
+ *    Use generous line-height (`leading-[2.1]` body, `leading-[1.7]` headings)
+ *    so Nastaliq ascenders and descenders never clip.
+ * 2. Bidi Safety: Wrap every English word, brand name, number, or currency in
+ *    `<Bdi>` (`<bdi dir="ltr" className="font-sans ...">`) so LTR tokens never
+ *    reorder inside Urdu sentences and render in the crisp Latin sans font.
+ * 3. App Compat : Pair every light surface/text class with `dark:` equivalents
+ *    and use mobile-safe spacing (`min-h-12` touch targets, `overflow-hidden`).
+ */
 
-interface CardItem {
-  id: number;
-  icon: React.ReactNode;
+/**
+ * Isolates LTR tokens (English words, brand names, numbers, currency) inside
+ * RTL Urdu sentences and switches them to `font-sans` for clean rendering.
+ */
+function Bdi({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <bdi
+      dir="ltr"
+      className={`inline-block font-sans tracking-normal ${className}`.trim()}
+    >
+      {children}
+    </bdi>
+  );
+}
+
+interface MoneyTypeItem {
   title: string;
-  description: string;
-  tag: string;
+  english: string;
+  amount: string;
+  share: string;
+  icon: LucideIcon;
+  badgeBg: string;
+  dotColor: string;
+  barWidth: string;
+}
+
+const MONEY_TYPES: MoneyTypeItem[] = [
+  {
+    title: "قابلِ خرچ",
+    english: "Spendable",
+    amount: "43,776",
+    share: "44.1%",
+    icon: Wallet,
+    badgeBg: "bg-emerald-500",
+    dotColor: "bg-emerald-500",
+    barWidth: "w-[44.1%]",
+  },
+  {
+    title: "مختص رقم",
+    english: "Reserve",
+    amount: "25,000",
+    share: "25.2%",
+    icon: ShieldCheck,
+    badgeBg: "bg-amber-500",
+    dotColor: "bg-amber-500",
+    barWidth: "w-[25.2%]",
+  },
+  {
+    title: "بچت",
+    english: "Savings",
+    amount: "20,000",
+    share: "20.1%",
+    icon: PiggyBank,
+    badgeBg: "bg-blue-500",
+    dotColor: "bg-blue-500",
+    barWidth: "w-[20.1%]",
+  },
+  {
+    title: "امانت",
+    english: "Amanat",
+    amount: "10,500",
+    share: "10.6%",
+    icon: HandCoins,
+    badgeBg: "bg-violet-500",
+    dotColor: "bg-violet-500",
+    barWidth: "w-[10.6%]",
+  },
+];
+
+const FEATURE_HIGHLIGHTS: ReactNode[] = [
+  <>
+    تمام <Bdi>Wallets</Bdi>
+  </>,
+  "اخراجات کا حساب",
+  "بچت اور ادھار",
+];
+
+const TRUST_NOTES: string[] = [
+  "بغیر اشتہارات کے",
+  "موبائل پر انسٹال کریں",
+  "تیز اور آسان",
+];
+
+function DashboardPreview() {
+  return (
+    <div dir="rtl" className="relative mx-auto w-full max-w-[470px]">
+      {/* Ambient glow */}
+      <div
+        aria-hidden="true"
+        className="absolute -inset-5 rounded-[40px] bg-emerald-200/50 blur-3xl dark:bg-emerald-500/15"
+      />
+
+      <div className="relative rounded-3xl border border-gray-200/80 bg-white/95 p-4 shadow-[0_20px_70px_-25px_rgba(15,80,55,0.22)] backdrop-blur sm:p-5 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_70px_-25px_rgba(0,0,0,0.65)]">
+        {/* Card header */}
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold leading-relaxed text-gray-900 dark:text-slate-50">
+              آپ کی مالی صورتحال
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+              تمام پیسوں کا ایک ہی حساب
+            </p>
+          </div>
+
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20">
+            <Wallet size={20} />
+          </div>
+        </div>
+
+        {/* Spendable hero card */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 p-5 text-white shadow-lg shadow-emerald-950/15">
+          <div
+            aria-hidden="true"
+            className="absolute -left-8 -top-12 h-36 w-36 rounded-full border border-white/10"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -left-2 -top-5 h-24 w-24 rounded-full border border-white/10"
+          />
+
+          <div className="relative">
+            <div className="flex items-center justify-between gap-2 text-emerald-100">
+              <div className="flex items-center gap-2">
+                <Wallet size={16} />
+                <span className="text-sm leading-relaxed">
+                  آپ کی قابلِ خرچ رقم
+                </span>
+              </div>
+
+              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-50">
+                <Bdi className="tabular-nums">44.1%</Bdi>
+              </span>
+            </div>
+
+            <div className="mt-3 text-right text-3xl font-extrabold sm:text-4xl">
+              <Bdi className="tabular-nums">Rs. 43,776</Bdi>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2 text-xs leading-relaxed text-emerald-100/95">
+              <CheckCircle2 size={15} className="shrink-0 text-emerald-300" />
+              <span>وہ رقم جو آپ فی الحال خرچ کر سکتے ہیں</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Total balance */}
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+              تمام <Bdi className="font-semibold">Wallets</Bdi> میں کل رقم
+            </p>
+            <p className="mt-1 text-lg font-bold text-gray-900 dark:text-slate-50">
+              <Bdi className="tabular-nums">Rs. 99,276</Bdi>
+            </p>
+          </div>
+
+          <span className="rounded-full border border-gray-200/80 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            مکمل حساب
+          </span>
+        </div>
+
+        {/* Money breakdown bar */}
+        <div
+          dir="ltr"
+          aria-hidden="true"
+          className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800"
+        >
+          {MONEY_TYPES.map((item) => (
+            <div key={item.english} className={`${item.barWidth} ${item.dotColor}`} />
+          ))}
+        </div>
+
+        {/* Money types grid */}
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {MONEY_TYPES.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.english}
+                className="rounded-2xl border border-gray-100 bg-gray-50/80 p-3 transition hover:border-emerald-200 hover:bg-white dark:border-slate-800 dark:bg-slate-800/60 dark:hover:border-emerald-500/30 dark:hover:bg-slate-800"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${item.badgeBg} text-white shadow-sm`}
+                  >
+                    <Icon size={16} />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold leading-relaxed text-gray-800 dark:text-slate-100">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] leading-tight text-gray-400 dark:text-slate-400">
+                      <Bdi>{item.english}</Bdi>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <p className="text-base font-bold text-gray-900 dark:text-slate-50">
+                    <Bdi className="tabular-nums">Rs. {item.amount}</Bdi>
+                  </p>
+                  <span className="text-[11px] font-medium text-gray-400 dark:text-slate-400">
+                    <Bdi className="tabular-nums">{item.share}</Bdi>
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom insight note */}
+        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-emerald-200/60 bg-emerald-50/90 p-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+          <Sparkles
+            size={17}
+            className="mt-1 shrink-0 text-emerald-700 dark:text-emerald-300"
+          />
+          <p className="text-xs leading-[1.9] text-emerald-950 dark:text-emerald-100">
+            اب جانیں کہ آپ کے پاس کتنے پیسے ہیں، کتنے خرچ کر سکتے ہیں اور
+            کتنے محفوظ ہیں۔
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function DailyProductivityDashboard() {
-  const [activeCard, setActiveCard] = useState<number | null>(null);
-
-  const cards: CardItem[] = [
-    {
-      id: 1,
-      icon: <Calendar className="w-5 h-5" />,
-      title: "Schedules of the Day",
-      description: "Make your each hour engaged and productive.",
-      tag: "Time Management"
-    },
-    {
-      id: 2,
-      icon: <CheckSquare className="w-5 h-5" />,
-      title: "Tasks ToDo",
-      description: "Write down your each task and assign a specific Date to do it.",
-      tag: "Productivity"
-    },
-    {
-      id: 3,
-      icon: <Target className="w-5 h-5" />,
-      title: "Define Goals of your life",
-      description: "Convert your small schedules and todos into a big achievement.",
-      tag: "Vision & Growth"
-    },
-    {
-      id: 4,
-      icon: <DollarSign className="w-5 h-5" />,
-      title: "Finance - Manage your money",
-      description: "Keep track of your income, saving and expenses, maintain each transaction history and note down loan & liabilities record.",
-      tag: "Wealth Tracking"
-    }
-  ];
-
   return (
-    <div className="pt-28 pb-12 px-6 md:px-12 bg-slate-50 dark:bg-[#040d1a] text-slate-900 dark:text-slate-100 font-sans flex flex-col justify-center transition-colors duration-300">
-      <div className="max-w-6xl mx-auto mb-10 w-full">
-        <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 font-medium text-sm mb-2">
-          <Sparkles className="w-4 h-4" />
-          <span>Daily Productivity Dashboard</span>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-          Master your daily workflow.
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-lg">
-          Organize your time, track tasks, set life goals, and manage your financial records seamlessly.
-        </p>
-      </div>
+    <section
+      dir="rtl"
+      lang="ur"
+      className="font-urdu relative isolate overflow-hidden bg-[#F8FBF9] px-4 py-14 sm:px-6 sm:py-20 lg:py-24 dark:bg-[#040d1a]"
+    >
+      {/* Background decoration */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 -z-10 h-96 w-96 rounded-full bg-emerald-200/40 blur-3xl dark:bg-emerald-500/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl dark:bg-cyan-500/10"
+      />
 
-      {/* Cards Grid */}
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-6">
-        {cards.map((card) => (
-          <div 
-            key={card.id}
-            onClick={() => setActiveCard(card.id)}
-            className={`bg-white dark:bg-[#0a1a2e]/90 border rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden ${
-              activeCard === card.id ? 'border-blue-500 ring-2 ring-blue-500/10' : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-            }`}
-          >
-            {/* Top accent line on hover */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white dark:group-hover:bg-blue-600 dark:group-hover:text-white transition-all duration-300 shadow-sm">
-                  {card.icon}
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-full">
-                  {card.tag}
-                </span>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Text content */}
+        <div className="flex flex-col items-start text-right">
+          {/* Brand pill */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+            <Orbit size={15} className="shrink-0" />
+            <Bdi className="font-bold">MyOrbit</Bdi>
+            <span className="text-emerald-300 dark:text-emerald-600">|</span>
+            <span>آپ کے پیسوں کا مکمل حساب</span>
+          </div>
+
+          {/* Main heading */}
+          <h1 className="max-w-2xl text-3xl font-extrabold leading-[1.7] text-gray-950 sm:text-5xl sm:leading-[1.65] lg:text-[52px] dark:text-slate-50">
+            پیسوں کا حساب،
+            <span className="mt-1 block text-emerald-700 dark:text-emerald-400">
+              اب بالکل آسان!
+            </span>
+          </h1>
+
+          {/* Primary description */}
+          <p className="mt-6 max-w-xl text-base leading-[2.1] text-gray-700 sm:text-lg dark:text-slate-300">
+            آپ کے تمام <Bdi className="font-semibold">Wallets</Bdi>، آمدن،
+            اخراجات، بچت اور ادھار کا مکمل حساب — ایک ہی جگہ۔
+          </p>
+
+          {/* Secondary description */}
+          <p className="mt-4 max-w-xl text-sm leading-[2.1] text-gray-600 sm:text-base dark:text-slate-400">
+            اب صرف یہ جاننا کافی نہیں کہ آپ کے پاس کتنے پیسے ہیں، بلکہ یہ بھی
+            جانیں کہ کتنے آپ کے ہیں، کتنے خرچ کر سکتے ہیں اور کتنے کسی خاص
+            مقصد کے لیے رکھے ہوئے ہیں۔
+          </p>
+
+          {/* Feature highlights */}
+          <div className="mt-7 flex flex-wrap gap-2.5 text-sm text-gray-700 dark:text-slate-200">
+            {FEATURE_HIGHLIGHTS.map((item, idx) => (
+              <div
+                key={idx}
+                className="inline-flex items-center gap-2 rounded-full border border-gray-200/80 bg-white/80 px-3.5 py-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
+              >
+                <CheckCircle2
+                  size={16}
+                  className="shrink-0 text-emerald-600 dark:text-emerald-400"
+                />
+                <span>{item}</span>
               </div>
-              
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">
-                {card.title}
-              </h2>
-              
-              <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-6">
-                {card.description}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 font-medium">
-              <span>Click to view details</span>
-              <span className="text-blue-600 dark:text-blue-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                Explore →
-              </span>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* Modal */}
-      {activeCard && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#0b1d33] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-              {cards.find(c => c.id === activeCard)?.title}
-            </h3>
-            <p className="text-slate-600 dark:text-slate-300 text-sm mb-6 leading-relaxed">
-              {cards.find(c => c.id === activeCard)?.description} This module helps you organize and optimize your personal routine efficiently.
-            </p>
-            <div className="flex justify-end space-x-3">
-              <button 
-                onClick={() => setActiveCard(null)}
-                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium rounded-xl text-sm transition-colors"
-              >
-                Close
-              </button>
-              <button 
-                onClick={() => setActiveCard(null)}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl text-sm shadow-sm transition-colors"
-              >
-                Got it
-              </button>
-            </div>
+          {/* CTA buttons */}
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <Link
+              href="#get-started"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            >
+              <span>استعمال کرنا شروع کریں</span>
+              <ArrowLeft size={18} />
+            </Link>
+
+            <Link
+              href="#features"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-emerald-300 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
+            >
+              <span>مزید جانیے</span>
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+
+          {/* Trust notes */}
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+            {TRUST_NOTES.map((note) => (
+              <span key={note} className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="text-emerald-600 dark:text-emerald-400"
+                >
+                  ✓
+                </span>
+                <span>{note}</span>
+              </span>
+            ))}
           </div>
         </div>
-      )}
-    </div>
+
+        {/* Dashboard visual */}
+        <div className="relative w-full">
+          <DashboardPreview />
+        </div>
+      </div>
+    </section>
   );
 }

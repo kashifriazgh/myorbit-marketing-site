@@ -13,22 +13,25 @@ import FoundingMemberSection from './components/FoundingMember';
 import AppGalleryShowcase from './components/AppGalleryShowcase';
 import ContactUs from './components/ContactUs';
 import Footer from './components/Footer';
+import EnvelopeSection from './components/Envelops';
+import MoneyTypesSection from './components/MoneyTypes';
+import ExpensePlannerSection from './components/Expenses';
+import PurchaseAuditSection from './components/PurchaseAudit';
+import LoanSection from './components/Loans';
+import TaskSection from './components/Tasks';
 
 export default function Homepage() {
   return (
     <div>
       <Navigation />
       <DailyProductivityDashboard />
-      <Hero />
-      <AiFeatureShowcase />
-      <OrbitYou />
-      <PillarsShowcase />
-      <ReminderFeature />
-      <TargetAudience />
-      <Reviews />
+      <EnvelopeSection />
+      <MoneyTypesSection />
+      <ExpensePlannerSection />
+      <PurchaseAuditSection />
+      <LoanSection />
+      <TaskSection />
       <Pricing />
-      <FoundingMemberSection />
-      <AppGalleryShowcase />
       <ContactUs />
       <Footer />
     </div>
