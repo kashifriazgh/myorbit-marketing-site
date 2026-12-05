@@ -2,13 +2,15 @@
 import type { ReactNode } from "react";
 import {
   Wallet,
-  Mail,
+  WalletCards,
   ShoppingBasket,
   House,
   PiggyBank,
   HandCoins,
-  Plus,
-  ArrowLeftRight,
+  Layers3,
+  ShieldCheck,
+  Target,
+  Sparkles,
 } from "lucide-react";
 
 // Isolate English text and numbers inside Urdu content
@@ -120,7 +122,7 @@ function EnvelopePreview() {
         {/* Wallet header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-700 text-white dark:bg-slate-700">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-700 text-white">
               <Wallet size={21} />
             </div>
 
@@ -177,7 +179,7 @@ function EnvelopePreview() {
                   <Bdi>Rs. {item.amount}</Bdi>
                 </p>
 
-                <p className={`mt-1 text-[11px] ${item.text} opacity-80`}>
+                <p className={`mt-1 text-[11px] leading-relaxed ${item.text} opacity-80`}>
                   {item.description}
                 </p>
               </div>
@@ -187,12 +189,12 @@ function EnvelopePreview() {
 
         {/* Envelope list */}
         <div className="mt-5 border-t border-gray-100 pt-4 dark:border-slate-800">
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex items-center justify-between gap-2">
             <p className="text-sm font-bold text-gray-900 dark:text-white">
-              اس Wallet کے Envelopes
+              اس <Bdi>Wallet</Bdi> کے <Bdi>Envelopes</Bdi>
             </p>
 
-            <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:bg-slate-800 dark:text-slate-300">
+            <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:bg-slate-800 dark:text-slate-300">
               <Bdi>4 Envelopes</Bdi>
             </span>
           </div>
@@ -209,19 +211,20 @@ function EnvelopePreview() {
                   key={item.name}
                   className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-gray-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/60"
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
                     <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${type?.light} ${type?.text}`}>
                       <Icon size={17} />
                     </div>
 
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-gray-800 dark:text-slate-100 sm:text-sm">
+                    <div className="min-w-0 flex-1">
+                      {/* Urdu label: prevent clipping and allow wrapping */}
+                      <p className="py-0.5 text-xs font-bold leading-[1.9] text-gray-800 sm:text-sm dark:text-slate-100">
                         {item.name}
                       </p>
 
                       <div className="mt-1 flex items-center gap-1.5">
-                        <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                        <span className={`text-[10px] font-semibold ${item.color}`}>
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${item.dot}`} />
+                        <span className={`text-[10px] font-semibold leading-relaxed ${item.color}`}>
                           <Bdi>{item.type}</Bdi>
                         </span>
                       </div>
@@ -240,7 +243,7 @@ function EnvelopePreview() {
         {/* Footer insight */}
         <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 p-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
           <p className="text-xs leading-[1.9] text-emerald-900 dark:text-emerald-200">
-            ہر Envelope کی رقم اور حیثیت الگ رکھیں، تاکہ آپ کو معلوم رہے کہ کون سی رقم کس مقصد کے لیے ہے۔
+            ہر <Bdi>Envelope</Bdi> کی رقم اور حیثیت الگ رکھیں، تاکہ آپ کو معلوم رہے کہ کون سی رقم کس مقصد کے لیے ہے۔
           </p>
         </div>
       </div>
@@ -264,64 +267,116 @@ export default function EnvelopeSection() {
 
         {/* Section content */}
         <div className="flex flex-col items-start text-right">
+
+          {/* Section label */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-            <Mail size={15} />
+            <WalletCards size={16} />
             <Bdi>Wallets & Envelopes</Bdi>
           </div>
 
-          <h2 className="max-w-xl text-3xl font-extrabold leading-[1.8] text-gray-950 sm:text-4xl lg:text-[42px] dark:text-white">
+          {/* Main heading */}
+          <h2 className="max-w-xl text-2xl font-extrabold leading-[2] text-gray-950 sm:text-3xl sm:leading-[1.9] lg:text-[38px] dark:text-white">
             اپنے پیسوں کو مختلف مقاصد کے لیے تقسیم کریں۔
-            <span className="mt-1 block text-emerald-700 dark:text-emerald-400">
-              Envelopes میں الگ الگ رکھیں۔
-            </span>
           </h2>
 
-          <p className="mt-5 max-w-xl text-base leading-[2.1] text-gray-600 sm:text-lg dark:text-slate-300">
-            ایک ہی Wallet میں موجود تمام رقم خرچ کرنے کے لیے نہیں ہوتی۔
-            اپنے پیسوں کو مختلف Envelopes میں تقسیم کریں اور ہر رقم کو
-            اس کے مقصد کے مطابق رکھیں۔
+          {/* Highlighted envelope concept */}
+          <div className="mt-5 w-full max-w-xl rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-teal-50 px-5 py-5 text-center shadow-sm dark:border-emerald-500/20 dark:from-emerald-500/10 dark:to-teal-500/5">
+
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-sm ring-1 ring-emerald-200/70 dark:bg-slate-900 dark:text-emerald-300 dark:ring-emerald-500/20">
+              <Layers3 size={25} strokeWidth={1.8} />
+            </div>
+
+            <p className="text-lg font-extrabold leading-[1.9] text-emerald-800 sm:text-xl dark:text-emerald-300">
+              <Bdi>Envelopes</Bdi> میں الگ الگ رکھیں۔
+            </p>
+
+            <p className="mx-auto mt-2 max-w-md text-sm leading-[2] text-gray-600 dark:text-slate-300">
+              ڈیجیٹل دور سے پہلے، مختلف مقاصد کے لیے الگ لفافوں میں رقم رکھنا ایک عام طریقہ تھا۔ <Bdi>MyOrbit</Bdi> اسی روایت کو ڈیجیٹل شکل دیتا ہے۔
+            </p>
+          </div>
+
+          {/* Benefit-focused description */}
+          <p className="mt-6 max-w-xl text-base leading-[2.1] text-gray-600 sm:text-lg dark:text-slate-300">
+            جب تمام رقم ایک ساتھ رکھی ہو تو یہ بھولنا آسان ہے کہ کون سے پیسے کہاں خرچ کرنے ہیں۔ رقم کو مقصد کے مطابق الگ رکھنے سے آپ غیر ارادی خرچ اور مالی الجھن سے بچ سکتے ہیں۔
           </p>
 
-          <div className="mt-7 space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                <Plus size={19} />
+          {/* Real-life examples */}
+          <div className="mt-6 w-full max-w-xl">
+            <p className="mb-3 text-sm font-bold text-gray-800 dark:text-slate-200">
+              مثلاً، آپ الگ رکھ سکتے ہیں:
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                "گھر کے بل",
+                "راشن",
+                "بچوں کی فیس",
+                "شادی کی بچت",
+                "ہنگامی ضرورت",
+                "روزمرہ خرچ",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm font-medium text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Two key benefits */}
+          <div className="mt-7 grid w-full max-w-xl gap-3 sm:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                <ShieldCheck size={19} />
               </div>
               <div>
                 <p className="text-sm font-bold text-gray-900 dark:text-white">
-                  جتنے چاہیں Envelopes بنائیں
+                  غیر ضروری خرچ سے بچیں
                 </p>
-                <p className="mt-1 text-sm leading-7 text-gray-500 dark:text-slate-400">
-                  شادی، بل، راشن، فیس یا کسی بھی خاص مقصد کے لیے۔
+                <p className="mt-1 text-xs leading-[1.9] text-gray-500 dark:text-slate-400">
+                  مخصوص کام کے لیے رکھی رقم غلطی سے خرچ نہ ہو۔
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                <ArrowLeftRight size={19} />
+            <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400">
+                <Target size={19} />
               </div>
               <div>
                 <p className="text-sm font-bold text-gray-900 dark:text-white">
-                  رقم کو ایک جگہ سے دوسری جگہ منتقل کریں
+                  ہر مقصد کا الگ حساب
                 </p>
-                <p className="mt-1 text-sm leading-7 text-gray-500 dark:text-slate-400">
-                  ضرورت کے مطابق Envelopes اور Wallets کے درمیان رقم منتقل کریں۔
+                <p className="mt-1 text-xs leading-[1.9] text-gray-500 dark:text-slate-400">
+                  ہر ضرورت کے لیے مختص رقم ہمیشہ واضح رہے۔
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-7 rounded-xl border border-emerald-100 bg-emerald-50/70 px-4 py-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
-            <p className="text-sm font-semibold leading-7 text-emerald-900 dark:text-emerald-200">
+          {/* Closing message */}
+          <div className="mt-7 w-full max-w-xl rounded-xl border border-emerald-100 bg-emerald-50/70 px-4 py-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+            <p className="text-center text-sm font-bold leading-[2] text-emerald-900 dark:text-emerald-200">
               ہر رقم کا اپنا مقصد، ہر پیسے کا الگ حساب۔
             </p>
           </div>
         </div>
 
-        {/* Interactive-looking static app preview */}
+        {/* App preview with "App ka Khaaka" label */}
         <div className="w-full">
-          <EnvelopePreview />
+          <div className="mx-auto max-w-[520px] rounded-[2rem] border-2 border-dashed border-emerald-200/80 p-3 pt-5 sm:p-5 sm:pt-6 dark:border-emerald-500/20">
+
+            <div className="mb-4 flex items-center justify-center">
+  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-2 text-sm font-bold text-emerald-800 shadow-sm dark:border-emerald-500/30 dark:bg-slate-900 dark:text-emerald-200">
+    <Sparkles size={15} className="shrink-0" />
+    <span>App کا ایک خاکہ</span>
+  </div>
+</div>
+
+            <EnvelopePreview />
+          </div>
         </div>
       </div>
     </section>

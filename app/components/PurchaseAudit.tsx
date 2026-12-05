@@ -211,10 +211,7 @@ function AuditPreview() {
           </Bdi>
         </div>
 
-        <div className="mt-3 flex items-center gap-2 text-xs text-blue-100">
-          <CheckCircle2 size={15} />
-          <span>ہر جگہ موجود رقم کا مکمل حساب</span>
-        </div>
+       
       </div>
 
       {/* Location breakdown */}
@@ -341,7 +338,7 @@ export default function PurchaseAuditSection() {
 
               <div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white">
-                  آپ کے پیسے آخر ہیں کہاں؟
+                  آپ کے پیسے کہاں ہیں؟
                 </h3>
 
                 <Bdi className="mt-1 text-[11px] font-semibold text-blue-700 dark:text-blue-400">

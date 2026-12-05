@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -14,23 +15,8 @@ import {
 } from "lucide-react";
 
 /**
- * DailyProductivityDashboard (Urdu RTL Hero + Finance Preview)
- * -----------------------------------------------------------------------------
- * Reference implementation for building Urdu RTL sections in this Next.js app:
- * 1. Typography : Apply `dir="rtl" lang="ur" className="font-urdu ..."` on the
- *    root section so Noto Nastaliq Urdu is used with `letter-spacing: 0`.
- *    Use generous line-height (`leading-[2.1]` body, `leading-[1.7]` headings)
- *    so Nastaliq ascenders and descenders never clip.
- * 2. Bidi Safety: Wrap every English word, brand name, number, or currency in
- *    `<Bdi>` (`<bdi dir="ltr" className="font-sans ...">`) so LTR tokens never
- *    reorder inside Urdu sentences and render in the crisp Latin sans font.
- * 3. App Compat : Pair every light surface/text class with `dark:` equivalents
- *    and use mobile-safe spacing (`min-h-12` touch targets, `overflow-hidden`).
- */
-
-/**
- * Isolates LTR tokens (English words, brand names, numbers, currency) inside
- * RTL Urdu sentences and switches them to `font-sans` for clean rendering.
+ * Isolates English words, brand names, numbers and currency
+ * inside RTL Urdu sentences.
  */
 function Bdi({
   children,
@@ -103,12 +89,11 @@ const MONEY_TYPES: MoneyTypeItem[] = [
   },
 ];
 
-const FEATURE_HIGHLIGHTS: ReactNode[] = [
-  <>
-    تمام <Bdi>Wallets</Bdi>
-  </>,
-  "اخراجات کا حساب",
-  "بچت اور ادھار",
+const FINANCIAL_POINTS = [
+  "کتنے پیسے آپ کے اپنے ہیں",
+  "کتنے پیسے آپ خرچ کر سکتے ہیں",
+  "کتنے پیسے کسی خاص مقصد کے لیے رکھے ہیں",
+  "کتنے پیسے کسی کی امانت ہیں",
 ];
 
 const TRUST_NOTES: string[] = [
@@ -116,6 +101,22 @@ const TRUST_NOTES: string[] = [
   "موبائل پر انسٹال کریں",
   "تیز اور آسان",
 ];
+
+function Highlight({
+  children,
+  color,
+}: {
+  children: ReactNode;
+  color: string;
+}) {
+  return (
+    <span
+      className={`mx-0.5 inline-block rounded-lg px-2 py-0.5 font-semibold ${color}`}
+    >
+      {children}
+    </span>
+  );
+}
 
 function DashboardPreview() {
   return (
@@ -126,22 +127,8 @@ function DashboardPreview() {
         className="absolute -inset-5 rounded-[40px] bg-emerald-200/50 blur-3xl dark:bg-emerald-500/15"
       />
 
+      {/* Preview card */}
       <div className="relative rounded-3xl border border-gray-200/80 bg-white/95 p-4 shadow-[0_20px_70px_-25px_rgba(15,80,55,0.22)] backdrop-blur sm:p-5 dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_24px_70px_-25px_rgba(0,0,0,0.65)]">
-        {/* Card header */}
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-bold leading-relaxed text-gray-900 dark:text-slate-50">
-              آپ کی مالی صورتحال
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
-              تمام پیسوں کا ایک ہی حساب
-            </p>
-          </div>
-
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20">
-            <Wallet size={20} />
-          </div>
-        </div>
 
         {/* Spendable hero card */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 p-5 text-white shadow-lg shadow-emerald-950/15">
@@ -190,8 +177,8 @@ function DashboardPreview() {
             </p>
           </div>
 
-          <span className="rounded-full border border-gray-200/80 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            مکمل حساب
+          <span className="rounded-full border border-gray-200/80 bg-gray-50 px-3 py-2 text-xs font-medium leading-[1.8] text-gray-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            مکمل حساب دیکھیں
           </span>
         </div>
 
@@ -202,7 +189,10 @@ function DashboardPreview() {
           className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800"
         >
           {MONEY_TYPES.map((item) => (
-            <div key={item.english} className={`${item.barWidth} ${item.dotColor}`} />
+            <div
+              key={item.english}
+              className={`${item.barWidth} ${item.dotColor}`}
+            />
           ))}
         </div>
 
@@ -223,11 +213,11 @@ function DashboardPreview() {
                     <Icon size={16} />
                   </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold leading-relaxed text-gray-800 dark:text-slate-100">
+                  <div className="min-w-0 flex-1">
+                    <p className="whitespace-normal py-1 text-xs font-bold leading-[2.2] text-gray-800 sm:text-sm dark:text-slate-100">
                       {item.title}
                     </p>
-                    <p className="text-[11px] leading-tight text-gray-400 dark:text-slate-400">
+                    <p className="text-[11px] leading-relaxed text-gray-400 dark:text-slate-400">
                       <Bdi>{item.english}</Bdi>
                     </p>
                   </div>
@@ -280,8 +270,10 @@ export default function DailyProductivityDashboard() {
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
         {/* Text content */}
         <div className="flex flex-col items-start text-right">
+
           {/* Brand pill */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-2 text-xs font-semibold text-emerald-800 shadow-xs dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
             <Orbit size={15} className="shrink-0" />
@@ -298,33 +290,61 @@ export default function DailyProductivityDashboard() {
             </span>
           </h1>
 
+          {/* Subtitle */}
+          <div className="mx-auto mt-5 inline-flex items-center rounded-xl border border-emerald-200/80 bg-emerald-50 px-5 py-3 shadow-sm dark:border-emerald-500/20 dark:bg-emerald-500/10">
+            <p className="text-base font-semibold leading-[2] text-emerald-900 sm:text-lg dark:text-emerald-200">
+              اپنے پیسوں کو بہتر{" "}
+              <Bdi className="font-bold text-emerald-700 dark:text-emerald-300">
+                Manage
+              </Bdi>{" "}
+              کریں
+            </p>
+          </div>
+
           {/* Primary description */}
           <p className="mt-6 max-w-xl text-base leading-[2.1] text-gray-700 sm:text-lg dark:text-slate-300">
-            آپ کے تمام <Bdi className="font-semibold">Wallets</Bdi>، آمدن،
-            اخراجات، بچت اور ادھار کا مکمل حساب — ایک ہی جگہ۔
+            آپ کے تمام{" "}
+            <Highlight color="bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+              <Bdi>Wallets</Bdi>
+            </Highlight>
+            ،
+            <Highlight color="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              آمدنی
+            </Highlight>
+            ،
+            <Highlight color="bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300">
+              اخراجات
+            </Highlight>
+            ،
+            <Highlight color="bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
+              بچت
+            </Highlight>
+            اور
+            <Highlight color="bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+              ادھار
+            </Highlight>
+            کا مکمل حساب — ایک ہی جگہ۔
           </p>
 
-          {/* Secondary description */}
-          <p className="mt-4 max-w-xl text-sm leading-[2.1] text-gray-600 sm:text-base dark:text-slate-400">
-            اب صرف یہ جاننا کافی نہیں کہ آپ کے پاس کتنے پیسے ہیں، بلکہ یہ بھی
-            جانیں کہ کتنے آپ کے ہیں، کتنے خرچ کر سکتے ہیں اور کتنے کسی خاص
-            مقصد کے لیے رکھے ہوئے ہیں۔
-          </p>
+          {/* Financial clarity checklist */}
+          <div className="mt-5 w-full max-w-xl">
+            <p className="mb-6 mt-6 text-sm font-bold text-gray-700 dark:text-slate-300">
+              اپنے پیسوں کی مکمل صورتحال ایک نظر میں:
+            </p>
 
-          {/* Feature highlights */}
-          <div className="mt-7 flex flex-wrap gap-2.5 text-sm text-gray-700 dark:text-slate-200">
-            {FEATURE_HIGHLIGHTS.map((item, idx) => (
-              <div
-                key={idx}
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200/80 bg-white/80 px-3.5 py-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
-              >
-                <CheckCircle2
-                  size={16}
-                  className="shrink-0 text-emerald-600 dark:text-emerald-400"
-                />
-                <span>{item}</span>
-              </div>
-            ))}
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {FINANCIAL_POINTS.map((point, index) => (
+                <li
+                  key={index}
+                  className="flex items-center gap-2.5 rounded-xl border border-gray-200/70 bg-white/75 px-3 py-2.5 text-sm leading-[1.9] text-gray-700 shadow-xs transition hover:border-emerald-200 hover:bg-emerald-50/50 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-500/5"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <CheckCircle2 size={15} />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* CTA buttons */}
@@ -362,8 +382,15 @@ export default function DailyProductivityDashboard() {
           </div>
         </div>
 
-        {/* Dashboard visual */}
-        <div className="relative w-full">
+        {/* Dashboard illustration area — intentionally framed as a mockup */}
+        <div className="relative w-full rounded-[2rem] border-2 border-dashed border-emerald-300/70 bg-emerald-50/50 p-3 sm:p-5 dark:border-emerald-500/30 dark:bg-emerald-500/[0.04]">
+          <div className="mb-4 flex items-center justify-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-2 text-sm font-bold text-emerald-800 shadow-sm dark:border-emerald-500/30 dark:bg-slate-900 dark:text-emerald-200">
+              <Sparkles size={15} className="shrink-0" />
+              <span>App کا ایک خاکہ</span>
+            </div>
+          </div>
+
           <DashboardPreview />
         </div>
       </div>

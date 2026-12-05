@@ -7,6 +7,8 @@ import {
   UserRound,
   Wallet,
   Clock3,
+  CalendarDays,
+  BellRing,
 } from "lucide-react";
 
 function Bdi({
@@ -66,23 +68,23 @@ function LoanPreview() {
       <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-4 shadow-[0_20px_65px_-25px_rgba(40,50,100,0.2)] sm:p-5 dark:border-slate-800 dark:bg-slate-900">
 
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
               <HandCoins size={22} />
             </div>
 
-            <div>
-              <h3 className="text-base font-extrabold text-gray-900 dark:text-white">
+            <div className="min-w-0">
+              <h3 className="py-0.5 text-base font-extrabold leading-[1.8] text-gray-900 dark:text-white">
                 ادھار کا حساب
               </h3>
-              <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
                 آپ نے کتنا لیا اور کتنا دیا؟
               </p>
             </div>
           </div>
 
-          <span className="rounded-full bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600 dark:bg-slate-800 dark:text-slate-300">
+          <span className="shrink-0 rounded-full bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600 dark:bg-slate-800 dark:text-slate-300">
             <Bdi>2 + 2</Bdi> ریکارڈ
           </span>
         </div>
@@ -99,7 +101,7 @@ function LoanPreview() {
               >
                 <div className="flex items-center gap-2">
                   <Icon size={17} className={loan.color} />
-                  <span className={`text-xs font-bold ${loan.color}`}>
+                  <span className={`text-xs font-bold leading-[1.8] ${loan.color}`}>
                     {loan.title}
                   </span>
                 </div>
@@ -108,7 +110,7 @@ function LoanPreview() {
                   <Bdi>Rs. {loan.total}</Bdi>
                 </p>
 
-                <p className="mt-1 text-[11px] text-gray-500 dark:text-slate-400">
+                <p className="mt-1 text-[11px] leading-relaxed text-gray-500 dark:text-slate-400">
                   {loan.badge}
                 </p>
               </div>
@@ -120,11 +122,11 @@ function LoanPreview() {
         <div className="mt-5 space-y-4">
           {loans.map((loan) => (
             <div key={loan.title}>
-              <div className="mb-2 flex items-center justify-between">
-                <p className="text-sm font-bold text-gray-900 dark:text-white">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="py-0.5 text-sm font-bold leading-[1.8] text-gray-900 dark:text-white">
                   {loan.title}
                 </p>
-                <p className={`text-xs font-bold ${loan.color}`}>
+                <p className={`shrink-0 text-xs font-bold ${loan.color}`}>
                   <Bdi>Rs. {loan.total}</Bdi>
                 </p>
               </div>
@@ -139,18 +141,19 @@ function LoanPreview() {
                         : ""
                     }`}
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-2.5">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-300">
                         <UserRound size={17} />
                       </div>
 
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-gray-800 dark:text-slate-100">
+                      <div className="min-w-0 flex-1">
+                        {/* Name: allow wrapping and prevent Urdu clipping */}
+                        <p className="py-0.5 text-xs font-bold leading-[1.9] text-gray-800 dark:text-slate-100">
                           {item.name}
                         </p>
 
-                        <p className="mt-1 flex items-center gap-1 text-[10px] text-gray-400">
-                          <Clock3 size={11} />
+                        <p className="mt-1 flex items-center gap-1 py-0.5 text-[10px] leading-[1.8] text-gray-400 dark:text-slate-500">
+                          <Clock3 size={11} className="shrink-0" />
                           {item.date}
                         </p>
                       </div>
@@ -166,10 +169,41 @@ function LoanPreview() {
           ))}
         </div>
 
+        {/* Loan reminder feature */}
+        <div className="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/80 p-3.5 dark:border-indigo-500/20 dark:bg-indigo-500/[0.08]">
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-700 shadow-sm dark:bg-indigo-500/15 dark:text-indigo-300">
+              <BellRing size={18} />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="py-0.5 text-xs font-bold leading-[1.9] text-indigo-950 dark:text-indigo-200">
+                واپسی کی تاریخ اور یاد دہانی
+              </p>
+
+              <p className="mt-1 text-xs leading-[1.9] text-indigo-900/75 dark:text-indigo-200/75">
+                ادھار دیتے یا لیتے وقت واپسی کی تاریخ مقرر کریں، تاکہ وقت آنے پر آپ کو یاد دہانی مل سکے۔
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-100 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-indigo-700 dark:border-indigo-500/20 dark:bg-slate-900 dark:text-indigo-300">
+                  <CalendarDays size={12} />
+                  <Bdi>15 Dec</Bdi>
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-100 bg-white px-2.5 py-1.5 text-[10px] font-semibold text-indigo-700 dark:border-indigo-500/20 dark:bg-slate-900 dark:text-indigo-300">
+                  <BellRing size={12} />
+                  Reminder set
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Footer */}
         <div className="mt-4 flex items-center gap-2 rounded-xl bg-indigo-50 p-3 text-indigo-900 dark:bg-indigo-500/10 dark:text-indigo-200">
           <Wallet size={17} className="shrink-0" />
-          <p className="text-xs leading-6">
+          <p className="text-xs leading-[1.9]">
             ہر شخص کے ساتھ ادھار کا الگ ریکارڈ رکھیں۔
           </p>
         </div>
@@ -214,20 +248,20 @@ export default function LoanSection() {
           <div className="mt-7 grid w-full max-w-xl grid-cols-2 gap-3">
             <div className="rounded-2xl border border-rose-100 bg-rose-50 p-4 dark:border-rose-500/20 dark:bg-rose-500/10">
               <ArrowDownLeft className="mb-3 text-rose-600 dark:text-rose-400" size={21} />
-              <p className="text-sm font-bold text-gray-900 dark:text-white">
+              <p className="py-0.5 text-sm font-bold leading-[1.8] text-gray-900 dark:text-white">
                 ادھار لیا
               </p>
-              <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+              <p className="mt-1 text-xs leading-[1.8] text-gray-500 dark:text-slate-400">
                 کس کو واپس کرنے ہیں؟
               </p>
             </div>
 
             <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/10">
               <ArrowUpRight className="mb-3 text-emerald-600 dark:text-emerald-400" size={21} />
-              <p className="text-sm font-bold text-gray-900 dark:text-white">
+              <p className="py-0.5 text-sm font-bold leading-[1.8] text-gray-900 dark:text-white">
                 ادھار دیا
               </p>
-              <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
+              <p className="mt-1 text-xs leading-[1.8] text-gray-500 dark:text-slate-400">
                 کس سے واپس لینے ہیں؟
               </p>
             </div>
@@ -237,9 +271,25 @@ export default function LoanSection() {
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
               <UserRound size={18} />
             </div>
-            <p className="text-sm leading-7 text-gray-600 dark:text-slate-300">
+            <p className="py-0.5 text-sm leading-[1.9] text-gray-600 dark:text-slate-300">
               ہر شخص کا نام اور رقم الگ ریکارڈ کریں۔
             </p>
+          </div>
+
+          {/* Reminder explanation */}
+          <div className="mt-5 flex w-full max-w-xl items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 dark:border-indigo-500/20 dark:bg-indigo-500/[0.07]">
+            <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+              <CalendarDays size={18} />
+            </div>
+
+            <div>
+              <p className="py-0.5 text-sm font-bold leading-[1.9] text-indigo-950 dark:text-indigo-200">
+                واپسی کی تاریخ مقرر کریں
+              </p>
+              <p className="mt-1 text-xs leading-[1.9] text-indigo-900/75 dark:text-indigo-200/75">
+                ادھار کی رقم واپس لینے یا ادا کرنے کی تاریخ طے کریں اور وقت آنے پر یاد دہانی حاصل کریں۔
+              </p>
+            </div>
           </div>
         </div>
 

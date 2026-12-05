@@ -19,6 +19,7 @@ import ExpensePlannerSection from './components/Expenses';
 import PurchaseAuditSection from './components/PurchaseAudit';
 import LoanSection from './components/Loans';
 import TaskSection from './components/Tasks';
+import AISection from './components/AI';
 
 export default function Homepage() {
   return (
@@ -31,6 +32,7 @@ export default function Homepage() {
       <PurchaseAuditSection />
       <LoanSection />
       <TaskSection />
+      <AISection />
       <Pricing />
       <ContactUs />
       <Footer />

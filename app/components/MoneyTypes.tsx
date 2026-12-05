@@ -7,6 +7,7 @@ import {
   HandCoins,
   ArrowLeftRight,
   CircleCheck,
+  Sparkles,
 } from "lucide-react";
 
 function Bdi({
@@ -143,73 +144,80 @@ function MoneyTypeCard({
 
 function WalletBreakdownPreview() {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
-      {/* Wallet header */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-700 text-white">
-            <Wallet size={20} />
-          </div>
-
-          <div>
-            <p className="text-sm font-bold text-gray-900 dark:text-white">
-              <Bdi>Bank Al Habib</Bdi>
-            </p>
-            <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">
-              ایک Wallet، چار حیثیتیں
-            </p>
-          </div>
-        </div>
-
-        <div className="text-left">
-          <p className="text-lg font-extrabold text-gray-900 dark:text-white">
-            <Bdi>Rs. 118,500</Bdi>
-          </p>
-          <p className="text-[11px] text-gray-500 dark:text-slate-400">
-            کل رقم
-          </p>
+    <div className="w-full">
+      {/* Demo label */}
+      <div className="mb-4 flex items-center justify-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-2 text-sm font-bold text-emerald-800 shadow-sm dark:border-emerald-500/30 dark:bg-slate-900 dark:text-emerald-200">
+          <Sparkles size={15} className="shrink-0" />
+          <span>App کا ایک خاکہ</span>
         </div>
       </div>
 
-      {/* Distribution */}
-      <div
-        dir="ltr"
-        className="mt-5 flex h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800"
-      >
-        <div className="w-[15.61%] bg-emerald-500" />
-        <div className="w-[25.32%] bg-amber-500" />
-        <div className="w-[42.19%] bg-blue-500" />
-        <div className="w-[16.88%] bg-purple-500" />
-      </div>
+      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+        {/* Wallet header */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-700 text-white">
+              <Wallet size={20} />
+            </div>
 
-      {/* Breakdown list */}
-      <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
-        {moneyTypes.map((item) => (
-          <div key={item.name} className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${item.dot}`} />
-            <div className="min-w-0">
-              <p className="text-xs text-gray-500 dark:text-slate-400">
-                <Bdi>{item.name}</Bdi>
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-gray-900 dark:text-white">
-                <Bdi>Rs. {item.amount}</Bdi>
+            <div>
+              <p className="text-sm font-bold text-gray-900 dark:text-white">
+                <Bdi>Bank Al Habib</Bdi>
               </p>
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* Explanation */}
-      <div className="mt-5 flex items-start gap-2 rounded-xl bg-gray-50 p-3 dark:bg-slate-800">
-        <CircleCheck
-          size={17}
-          className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400"
-        />
-        <p className="text-xs leading-6 text-gray-600 dark:text-slate-300">
-          ایک ہی Wallet میں آپ کی اپنی قابلِ خرچ رقم،
-          مختص رقم، بچت اور کسی دوسرے کی امانت الگ الگ
-          رکھی جا سکتی ہے۔
-        </p>
+          <div className="text-left">
+            <p className="text-lg font-extrabold text-gray-900 dark:text-white">
+              <Bdi>Rs. 118,500</Bdi>
+            </p>
+            <p className="text-[11px] text-gray-500 dark:text-slate-400">
+              کل رقم
+            </p>
+          </div>
+        </div>
+
+        {/* Distribution */}
+        <div
+          dir="ltr"
+          className="mt-5 flex h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800"
+        >
+          <div className="w-[15.61%] bg-emerald-500" />
+          <div className="w-[25.32%] bg-amber-500" />
+          <div className="w-[42.19%] bg-blue-500" />
+          <div className="w-[16.88%] bg-purple-500" />
+        </div>
+
+        {/* Breakdown list */}
+        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+          {moneyTypes.map((item) => (
+            <div key={item.name} className="flex items-center gap-2">
+              <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${item.dot}`} />
+              <div className="min-w-0">
+                <p className="text-xs text-gray-500 dark:text-slate-400">
+                  <Bdi>{item.name}</Bdi>
+                </p>
+                <p className="mt-0.5 text-sm font-bold text-gray-900 dark:text-white">
+                  <Bdi>Rs. {item.amount}</Bdi>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Explanation */}
+        <div className="mt-5 flex items-start gap-2 rounded-xl bg-gray-50 p-3 dark:bg-slate-800">
+          <CircleCheck
+            size={17}
+            className="mt-1 shrink-0 text-emerald-600 dark:text-emerald-400"
+          />
+          <p className="text-xs leading-6 text-gray-600 dark:text-slate-300">
+            ایک ہی Wallet میں آپ کی اپنی قابلِ خرچ رقم،
+            مختص رقم، بچت اور کسی دوسرے کی امانت الگ الگ
+            رکھی جا سکتی ہے۔
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -228,7 +236,6 @@ export default function MoneyTypesSection() {
       />
 
       <div className="mx-auto max-w-7xl">
-
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
