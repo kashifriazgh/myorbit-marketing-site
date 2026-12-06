@@ -11,7 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-const demoUrl = "https://myorbitdemo.netlify.app/";
+import { CONTACT_HREF, DEMO_URL } from "@/lib/constants";
 
 export default function Pricing() {
   return (
@@ -146,20 +146,22 @@ export default function Pricing() {
             {/* CTA */}
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <a
-                href="#contact"
+                href={CONTACT_HREF}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
               >
-                تعاون کے لیے رابطہ کریں
+                رابطہ کریں
                 <ArrowUpRight size={17} />
               </a>
 
               <a
-                href={demoUrl}
+                href={DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white px-5 py-3.5 text-sm font-bold text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               >
-                ایپ دیکھیں
+                <bdi dir="ltr" className="font-sans tracking-normal">
+                  See Live Demo
+                </bdi>
                 <ArrowUpRight size={17} />
               </a>
             </div>

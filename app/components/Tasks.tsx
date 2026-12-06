@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import SectionCtaLinks from "./SectionCtaLinks";
 import {
   CheckCircle2,
   ListTodo,
@@ -285,6 +286,8 @@ export default function TaskSection() {
               </p>
             </div>
           </div>
+
+          <SectionCtaLinks />
         </div>
 
         {/* App preview */}

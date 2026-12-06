@@ -254,6 +254,7 @@ function EnvelopePreview() {
 export default function EnvelopeSection() {
   return (
     <section
+      id="features"
       dir="rtl"
       lang="ur"
       className="font-urdu relative isolate overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24 dark:bg-[#040d1a]"

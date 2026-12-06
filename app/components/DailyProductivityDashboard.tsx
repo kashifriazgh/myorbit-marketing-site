@@ -1,6 +1,6 @@
 
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { CONTACT_HREF, DEMO_URL } from "@/lib/constants";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -255,6 +255,7 @@ function DashboardPreview() {
 export default function DailyProductivityDashboard() {
   return (
     <section
+      id="preview"
       dir="rtl"
       lang="ur"
       className="font-urdu relative isolate overflow-hidden bg-[#F8FBF9] px-4 py-14 sm:px-6 sm:py-20 lg:py-24 dark:bg-[#040d1a]"
@@ -349,21 +350,23 @@ export default function DailyProductivityDashboard() {
 
           {/* CTA buttons */}
           <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
-              href="#get-started"
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
             >
-              <span>استعمال کرنا شروع کریں</span>
-              <ArrowLeft size={18} />
-            </Link>
+              <Bdi className="font-bold">See Live Demo</Bdi>
+              <ArrowUpRight size={18} />
+            </a>
 
-            <Link
-              href="#features"
+            <a
+              href={CONTACT_HREF}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-emerald-300 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
             >
-              <span>مزید جانیے</span>
-              <ArrowUpRight size={17} />
-            </Link>
+              <span>رابطہ کریں</span>
+              <ArrowLeft size={17} />
+            </a>
           </div>
 
           {/* Trust notes */}

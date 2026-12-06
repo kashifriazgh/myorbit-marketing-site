@@ -20,11 +20,13 @@ import PurchaseAuditSection from './components/PurchaseAudit';
 import LoanSection from './components/Loans';
 import TaskSection from './components/Tasks';
 import AISection from './components/AI';
+import ProblemSolutionSection from './components/ProblemSolution';
 
 export default function Homepage() {
   return (
     <div>
       <Navigation />
+      <ProblemSolutionSection />
       <DailyProductivityDashboard />
       <EnvelopeSection />
       <MoneyTypesSection />

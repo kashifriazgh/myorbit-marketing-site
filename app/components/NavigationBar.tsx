@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import Link from 'next/link';
 import WhatsAppIcon from './WhatsAppIcon';
+import { CONTACT_HREF, DEMO_URL } from '@/lib/constants';
 
 const Navigation = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,10 +48,12 @@ const Navigation = () => {
 
   const navItems = [
     { name: 'Home', href: '/' },
-    { name: 'Features', href: '#features' },
+    { name: 'Why MyOrbit', href: '#why-myorbit' },
     { name: 'Preview', href: '#preview' },
+    { name: 'Features', href: '#features' },
+    { name: 'AI', href: '#ai' },
     { name: 'Pricing', href: '#pricing' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Contact', href: CONTACT_HREF },
   ];
 
   const shellClasses = isScrolled
@@ -104,7 +107,7 @@ const Navigation = () => {
               {darkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <a
-              href="https://myorbitdemo.netlify.app/"
+              href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden lg:inline-flex px-3.5 py-2 rounded-xl border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/10 text-sm font-semibold transition"
@@ -148,7 +151,7 @@ const Navigation = () => {
               </Link>
             ))}
             <a
-              href="https://myorbitdemo.netlify.app/"
+              href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}

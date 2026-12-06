@@ -3,6 +3,7 @@
 
 import type { ReactNode } from "react";
 import { useState } from "react";
+import SectionCtaLinks from "./SectionCtaLinks";
 import {
   CalendarDays,
   ReceiptText,
@@ -799,6 +800,8 @@ export default function ExpensePlannerSection() {
               پہلے ضروری اخراجات کا حساب، پھر باقی رقم سے اپنی مرضی کے فیصلے کریں۔
             </p>
           </div>
+
+          <SectionCtaLinks />
         </div>
 
         {/* Dashboard preview */}
